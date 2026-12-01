@@ -52,17 +52,17 @@ function readSymbols(base, wanted) {
 
   let dynamicOffset = null;
   for (let index = 0; index < entryCount; index++) {
-    const header = base.add32(programOffset + index * entrySize);
+    const header = base.add(programOffset + index * entrySize);
     if (u32(header) === 2) {
-      dynamicOffset = u64(header.add32(0x10)).lo;
+      dynamicOffset = u64(header.add(0x10)).lo;
       break;
     }
   }
   if (dynamicOffset === null) throw new Error(`kexp: no PT_DYNAMIC in ${base}`);
 
   const absolute = (address) =>
-    address.hi === 0 && address.lo < 0x20000000 ? base.add32(address.lo) : address;
-  const dynamic = base.add32(dynamicOffset);
+    address.hi === 0 && address.lo < 0x20000000 ? base.add(address.lo) : address;
+  const dynamic = base.add(dynamicOffset);
   let stringTable = null;
   let symbolTable = null;
   let hashTable = null;
@@ -70,9 +70,9 @@ function readSymbols(base, wanted) {
   let symbolSize = 0x18;
 
   for (let offset = 0; offset < 0x4000; offset += 0x10) {
-    const tag = u64(dynamic.add32(offset)).lo >>> 0;
+    const tag = u64(dynamic.add(offset)).lo >>> 0;
     if (tag === 0) break;
-    const value = u64(dynamic.add32(offset + 8));
+    const value = u64(dynamic.add(offset + 8));
     if (tag === 4) hashTable = value;
     else if (tag === 5) stringTable = value;
     else if (tag === 6) symbolTable = value;
@@ -87,25 +87,25 @@ function readSymbols(base, wanted) {
   const symbols = absolute(symbolTable);
   let limit = 0x80000;
   if (hashTable) {
-    const count = u32(absolute(hashTable).add32(4));
+    const count = u32(absolute(hashTable).add(4));
     if (count > 0 && count < limit) limit = count;
   }
 
   const found = {};
   const missing = new Set(wanted);
   for (let index = 0; index < limit && missing.size; index++) {
-    const symbol = symbols.add32(index * symbolSize);
+    const symbol = symbols.add(index * symbolSize);
     const nameOffset = u32(symbol);
     if (nameOffset === 0 || (stringSize && nameOffset >= stringSize)) continue;
 
     let name = "";
     for (let character = 0; character < 96; character++) {
-      const byte = u8(strings.add32(nameOffset + character));
+      const byte = u8(strings.add(nameOffset + character));
       if (byte === 0) break;
       name += String.fromCharCode(byte);
     }
     if (missing.has(name)) {
-      found[name] = u64(symbol.add32(8)).lo >>> 0;
+      found[name] = u64(symbol.add(8)).lo >>> 0;
       missing.delete(name);
     }
   }
@@ -167,7 +167,7 @@ function patchKexp(blob) {
 
   for (const [offset, group, name] of pointerSlots) {
     const { base, offsets } = symbols[group];
-    writeU64(offset, base.add32(offsets[name]));
+    writeU64(offset, base.add(offsets[name]));
   }
   for (const offset of [0x1c, 0x23]) {
     for (let index = 0; index < 5; index++) blob[offset + index] = 0x90;
@@ -175,7 +175,7 @@ function patchKexp(blob) {
 
   blob[0x10f1] = 0x48;
   blob[0x10f2] = 0xb8;
-  writeU64(0x10f3, libkernel_base.add32(symbols.libkernel.offsets.getpid));
+  writeU64(0x10f3, libkernel_base.add(symbols.libkernel.offsets.getpid));
   [0x48, 0x89, 0x45, 0xd0, 0x31, 0xc0].forEach((byte, index) => {
     blob[0x10fb + index] = byte;
   });
