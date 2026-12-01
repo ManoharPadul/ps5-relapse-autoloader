@@ -1,6 +1,6 @@
 # Native automatic payload installer
 
-The v0.3.2 build uses **itsPLK/ps5-webkit-autoloader v0.5.2** and its installer,
+The v0.3.3 build uses **itsPLK/ps5-webkit-autoloader v0.5.2** and its installer,
 firmware routing, progress UI and cache verification. Wobkot is the default
 7.00–13.60 exploit route. On the Relapse fallback chain,
 Autoload Payload Manager OFF opens the Relapse payload page after success;
@@ -33,7 +33,7 @@ including its 13.60 Relapse integration, and applies this fork's visual branding
 
 The workflow uses the upstream `Dockerfile.sdk`, which installs the PS5 SDK and
 native dependencies inside the GitHub Actions runner. It produces an artifact
-named `ps5-relapse-autoloader-installer.0.3.2.elf`; it is not the pldmgr payload. Send
+named `ps5-relapse-autoloader-installer.0.3.3.elf`; it is not the pldmgr payload. Send
 that installer ELF once through the already-running elfldr, let it finish the
 one-time cache/install flow, then launch the installed homescreen app.
 

@@ -9,12 +9,12 @@
   Supports Relapse firmware <b>7.00–13.60</b>.
 </p>
 
-Relapse AutoLoader v0.3.2 installs a cached Wobkot-enabled application on the PS5. The
+Relapse AutoLoader v0.3.3 installs a cached Wobkot-enabled application on the PS5. The
 native ELF is the initial installation tool and does **not** jailbreak a clean PS5
 by itself; installing it requires an existing jailbreak and `elfldr`. After
 installation, the homescreen app launches Wobkot to jailbreak supported firmware.
 
-## v0.3.2 Wobkot speed update
+## v0.3.3 Wobkot speed update
 
 The browser page and native homescreen app now use Wobkot's PS5 WebKit chain by
 default on supported firmware. The existing Relapse chain remains available at
@@ -161,7 +161,7 @@ runtime; these versions do not have static tables for the legacy Relapse fallbac
 
 ## Native offline installer
 
-The v0.3.2 native build is documented in [`native/`](native/). It uses the
+The v0.3.3 native build is documented in [`native/`](native/). It uses the
 **itsPLK/ps5-webkit-autoloader v0.5.2** installer and automatic payload interface,
 branded **PS5 Relapse AutoLoader — by Manohar Padul**, with the supplied circular
 portrait. It defaults to Wobkot on supported 7.00–13.60 firmware. After a successful
@@ -174,10 +174,10 @@ iframe stays alive to send payloads. The existing Relapse chain can be selected
 with `?force=relapse`. Other upstream exploit routes keep their unified autoload
 behavior. Configure subsequent autoloads through Payload Manager.
 
-The v0.3.2 installer is named:
+The v0.3.3 installer is named:
 
 ```text
-ps5-relapse-autoloader-installer.0.3.2.elf
+ps5-relapse-autoloader-installer.0.3.3.elf
 ```
 
 Installation flow:
@@ -189,7 +189,7 @@ Installation flow:
 4. Reboot once, then launch **PS5 Relapse AutoLoader** from the PS5 Media section.
 
 The complete release text is in
-[`RELEASE_NOTES_v0.3.2.md`](RELEASE_NOTES_v0.3.2.md). The native ELF still needs
+[`RELEASE_NOTES_v0.3.3.md`](RELEASE_NOTES_v0.3.3.md). The native ELF still needs
 testing on a target PS5; a successful compiler build does not confirm behavior on
 every firmware or console.
 

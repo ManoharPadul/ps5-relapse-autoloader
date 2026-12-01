@@ -60,12 +60,12 @@ def main() -> int:
         for old, new in replacements:
             updated = updated.replace(old, new)
         updated = re.sub(r'(#define\s+WKAL_VERSION\s+)"[^"]+"',
-                         r'\1"0.3.2"', updated)
+                         r'\1"0.3.3"', updated)
         # Presentation version is stable; cache directory/marker stays unique.
         if path in (root / "frontend/autoloader/index.html", root / "frontend/installer-page/index.html"):
-            updated = re.sub(r'(AutoLoader v)0\.3\.[01] ', r'\g<1>0.3.2 ', updated)
-            updated = re.sub(r'(Installer v)0\.3\.[01] ', r'\g<1>0.3.2 ', updated)
-            updated = updated.replace('[[VERSION_PLACEHOLDER]]', '0.3.2')
+            updated = re.sub(r'(AutoLoader v)0\.3\.\d+ ', r'\g<1>0.3.3 ', updated)
+            updated = re.sub(r'(Installer v)0\.3\.\d+ ', r'\g<1>0.3.3 ', updated)
+            updated = updated.replace('[[VERSION_PLACEHOLDER]]', '0.3.3')
         if updated != text:
             path.write_text(updated, encoding="utf-8")
             changed += 1
